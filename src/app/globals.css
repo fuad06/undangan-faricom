@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --ivory-bg: #faf8f3;
+  --ivory-card: #f4efe6;
+  --sage-wash: #e7ece2;
+  --olive-ink: #3b4430;
+  --olive-dark: #2a3122;
+  --sage-muted: #758467;
+  --gold-line: #c2b298;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-script: var(--font-script);
+  --font-arabic: var(--font-arabic);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory-bg);
+  color: #2a2f24;
+  overflow-x: hidden;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), serif;
+}
+
+/* Animation on Scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Soft torn-edge photo styling matching botanical stationery */
+.botanical-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px -18px rgba(42, 49, 34, 0.25);
+}
+
+/* Falling Petals Animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--sway-x, 48px), 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.falling-petal {
+  position: fixed;
+  top: -8vh;
+  pointer-events: none;
+  z-index: 30;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* WhatsApp Bubble Pop */
+@keyframes waFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.wa-bubble-float {
+  animation: waFloat 3.4s ease-in-out infinite;
+}
+
+/* Spinning Music Disc */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spinSlow 7s linear infinite;
+}
